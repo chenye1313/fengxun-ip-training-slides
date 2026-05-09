@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>创始人个人IP的真相 · 冯骞培训实录</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700;900&family=IBM+Plex+Mono:wght@300;400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:        #1e2424;
+  --ink-rgb:    30,36,36;
+  --paper:      #faf8f3;
+  --paper-rgb:  250,248,243;
+  --accent:     #c47a2b;
+  --accent-rgb: 196,122,43;
+  --muted:      #7a7e7c;
+  --serif-zh:   "Noto Serif SC", "Source Serif 4", serif;
+  --sans-zh:    "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mono:       "IBM Plex Mono", monospace;
+  --w-quote:     min(100%, 48rem);
+  --w-statement: min(100%, 56rem);
+  --w-note:      min(100%, 64rem);
+  --w-default:   min(100%, 76rem);
+  --w-wide:      min(100%, 92rem);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: var(--ink); color: var(--paper); font-family: var(--sans-zh); -webkit-font-smoothing: antialiased; text-wrap: pretty; }
+h1, h2, h3, p, li, blockquote, cite { text-wrap: pretty; }
+
+#deck {
+  position: fixed; inset: 0;
+  width: 10000vw; height: 100vh;
+  display: flex; flex-wrap: nowrap;
+  transition: transform .85s cubic-bezier(.77,0,.175,1);
+  z-index: 10; will-change: transform;
+}
+.slide {
+  width: 100vw; height: 100vh;
+  flex: 0 0 100vw;
+  position: relative;
+  padding: clamp(2rem, 5vw, 5.5rem) clamp(2rem, 6vw, 6.5rem) clamp(1.5rem, 3vw, 3rem);
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+.slide.dark  { background: var(--ink);   color: var(--paper); }
+.slide.light { background: var(--paper); color: var(--ink);  }
+
+.slide.bare .chrome { display: none; }
+.slide.bare .foot { opacity: .35; }
+
+.slide-body.top    { justify-content: flex-start; padding-top: clamp(2rem, 6vh, 4.5rem); }
+.slide-body.bottom { justify-content: flex-end;   padding-bottom: clamp(2rem, 6vh, 4.5rem); }
+
+.display-zh   { font-family: var(--serif-zh); font-weight: 900; font-size: clamp(3rem, 7vw, 7rem);   line-height: 1.08; letter-spacing: 0; }
+.h1-zh        { font-family: var(--serif-zh); font-weight: 700; font-size: clamp(2rem, 4.6vw, 4.2rem); line-height: 1.18; letter-spacing: 0; }
+.h2-zh        { font-family: var(--serif-zh); font-weight: 600; font-size: clamp(1.5rem, 3vw, 2.6rem);  line-height: 1.28; }
+.lead-zh      { font-family: var(--serif-zh); font-weight: 400; font-size: clamp(1.5rem, 2vw, 2rem);   line-height: 1.5; }
+.body-zh      { font-family: var(--sans-zh);  font-weight: 400; font-size: clamp(1.5rem, 1.55vw, 1.75rem); line-height: 1.55; }
+.kicker       { font-family: var(--mono); font-size: clamp(.8rem, .9vw, 1rem); text-transform: uppercase; letter-spacing: .15em; opacity: .5; margin-bottom: 1vh; }
+.meta         { font-family: var(--mono); font-size: clamp(.75rem, .8vw, .9rem); letter-spacing: .08em; opacity: .5; }
+
+.slide-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.note-stack {
+  width: var(--w-default);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(2rem, 4vh, 3.6rem);
+}
+
+.w-quote     { width: var(--w-quote);     margin-left: auto; margin-right: auto; }
+.w-statement { width: var(--w-statement); margin-left: auto; margin-right: auto; }
+.w-note      { width: var(--w-note);      margin-left: auto; margin-right: auto; }
+.w-default   { width: var(--w-default);   margin-left: auto; margin-right: auto; }
+.w-wide      { width: var(--w-wide);      margin-left: auto; margin-right: auto; }
+.center-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.section-title {
+  max-width: 11em;
+  margin: 0 auto;
+  text-align: center;
+}
+.soft-note {
+  max-width: 22em;
+  color: rgba(var(--ink-rgb), .52);
+}
+.slide.dark .soft-note {
+  color: rgba(var(--paper-rgb), .6);
+}
+
+.grid-2-6-6 { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 3vw, 3rem); flex: 1; min-height: 0; }
+.grid-2-7-5 { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(1rem, 3vw, 3rem); flex: 1; min-height: 0; }
+.grid-3       { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: clamp(.8rem, 2vw, 2rem); min-height: 0; }
+
+.callout {
+  font-family: var(--serif-zh); font-weight: 400;
+  font-size: clamp(2rem, 3.5vw, 3.6rem); line-height: 1.45;
+  border-left: 3px solid var(--accent); padding-left: clamp(1rem, 2vw, 1.75rem);
+  max-width: 14em;
+}
+.callout cite { display: block; font-style: normal; font-weight: 500; font-size: clamp(.8rem, 1vw, 1rem); margin-top: 1.8vh; opacity: .6; font-family: var(--mono); }
+
+.guest-mark { display: flex; flex-direction: column; align-items: center; }
+.guest-mark::before {
+  content:""; display: block;
+  width: clamp(2.4rem, 4em, 4.8rem); height: 1px;
+  background: currentColor; opacity: .35;
+  margin-bottom: clamp(1.4rem, 3vh, 2.4rem);
+}
+
+.callout-mark {
+  border-left: none;
+  padding-left: 0;
+  padding-top: clamp(1.6rem, 3vh, 2.4rem);
+  position: relative;
+}
+.callout-mark::before {
+  content:""; position: absolute; top: 0; left: 0;
+  width:  clamp(.5rem, .75vw, .85rem);
+  height: clamp(.5rem, .75vw, .85rem);
+  background: var(--accent); opacity: .7;
+}
+
+.timeline-row { position: relative; }
+.timeline-row::before {
+  content:""; position: absolute;
+  top: clamp(.85rem, 1.6vh, 1.4rem);
+  left: 6%; right: 6%; height: 1px;
+  background: rgba(var(--ink-rgb), .1);
+  z-index: 0;
+}
+.slide.dark .timeline-row::before { background: rgba(var(--paper-rgb), .1); }
+.timeline-node { position: relative; z-index: 1; }
+.timeline-node .meta { padding-right: clamp(.5rem, 1vw, 1rem); display: inline-block; }
+.slide.light .timeline-node .meta { background: var(--paper); }
+.slide.dark .timeline-node .meta { background: var(--ink); }
+
+.summary-num {
+  font-family: var(--serif-zh);
+  font-size: clamp(3.2rem, 7vw, 6.4rem);
+  font-weight: 600;
+  color: var(--accent); opacity: .85;
+  line-height: .95;
+  letter-spacing: 0;
+}
+
+.stat-num   { font-family: var(--serif-zh); font-weight: 800; font-size: clamp(5rem, 13vw, 12rem); line-height: 1; color: var(--accent); }
+.stat-label { font-family: var(--mono); font-size: clamp(.8rem, .9vw, 1rem); text-transform: uppercase; letter-spacing: .12em; opacity: .5; margin-top: .5vh; }
+.stat-note { font-family: var(--sans-zh); font-size: clamp(1.2rem, 1.35vw, 1.5rem); opacity: .6; margin-top: .8vh; }
+
+.table-wrap {
+  width: var(--w-wide);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.4rem, 3.5vh, 2.8rem);
+}
+.data-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 clamp(.45rem, 1vh, .8rem);
+  font-family: var(--sans-zh);
+  font-size: clamp(1.08rem, 1.22vw, 1.42rem);
+  line-height: 1.45;
+}
+.data-table th,
+.data-table td {
+  padding: clamp(.8rem, 1.35vw, 1.25rem) clamp(.9rem, 1.6vw, 1.45rem);
+  text-align: center;
+  vertical-align: middle;
+}
+.data-table th {
+  font-family: var(--mono);
+  font-size: clamp(.78rem, .82vw, .95rem);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: rgba(var(--accent-rgb), .08);
+}
+.data-table td {
+  background: rgba(var(--ink-rgb), .045);
+}
+.slide.dark .data-table td {
+  background: rgba(var(--paper-rgb), .075);
+}
+.data-table.keyed td:first-child,
+.data-table.keyed th:first-child {
+  text-align: left;
+  font-weight: 600;
+}
+.data-table tr > *:first-child { border-radius: 6px 0 0 6px; }
+.data-table tr > *:last-child { border-radius: 0 6px 6px 0; }
+
+#nav { position: fixed; left: 50%; bottom: 2.2vh; transform: translateX(-50%); z-index: 30; display: flex; gap: 9px; padding: 7px 14px; border-radius: 999px; background: rgba(0,0,0,.2); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+#nav .dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.3); border: none; padding: 0; cursor: pointer; transition: all .3s ease; }
+#nav .dot.active { background: rgba(255,255,255,.95); width: 20px; border-radius: 999px; }
+
+.chrome { display: flex; justify-content: space-between; font-family: var(--mono); font-size: clamp(.75rem, .8vw, .9rem); letter-spacing: .1em; text-transform: uppercase; opacity: .45; margin-bottom: 2vh; }
+.foot   { display: flex; justify-content: space-between; font-family: var(--mono); font-size: clamp(.75rem, .8vw, .9rem); letter-spacing: .1em; text-transform: uppercase; opacity: .4; margin-top: auto; padding-top: 2vh; }
+
+.anim-item { opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .55s ease; }
+.slide.active .anim-item { opacity: 1; transform: translateY(0); }
+.slide.active .anim-item:nth-child(1)  { transition-delay: .05s; }
+.slide.active .anim-item:nth-child(2)  { transition-delay: .15s; }
+.slide.active .anim-item:nth-child(3)  { transition-delay: .25s; }
+.slide.active .anim-item:nth-child(4)  { transition-delay: .35s; }
+.slide.active .anim-item:nth-child(5)  { transition-delay: .45s; }
+.slide.active .anim-item:nth-child(n+6) { transition-delay: .55s; }
+</style>
+</head>
+<body>
+
+<div id="deck">
+
+<!-- 01 封面 -->
+<section class="slide dark bare" data-theme="dark" data-screen-label="Cover" data-source="冯骞 · 猛犸AI培训 · 2026-04-09" style="text-align:center;align-items:center">
+  <div class="slide-body" style="align-items:center">
+    <div class="w-statement" style="display:flex;flex-direction:column;align-items:center;gap:clamp(1.4rem,3vh,2.4rem)">
+      <div class="kicker anim-item" style="color:var(--accent);opacity:1">创始人 IP 培训 · 4 小时实录</div>
+      <h1 class="display-zh anim-item" style="max-width:9em">创始人个人IP的真相</h1>
+      <p class="lead-zh anim-item" style="max-width:22em;opacity:.62">冯骞在深圳给保险、健康、AI 创业者的全天培训，上半场记录</p>
+    </div>
+  </div>
+  <div class="foot" style="width:100%">
+    <div>猛犸AI · 冯骞</div>
+    <div>2026-04-09 · 4h 12m</div>
+  </div>
+</section>
+
+<!-- 02 人物语境 -->
+<section class="slide light" data-theme="light" data-screen-label="Profile" data-source="冯骞自我介绍 / 00:06:07">
+  <div class="chrome"><div>讲师</div><div>02 / 30</div></div>
+  <div class="slide-body">
+    <div class="note-stack">
+      <h2 class="h1-zh anim-item" style="max-width:11em">冯骞，猛犸AI所有智能体的训练者，一个不做常规自我介绍的人</h2>
+      <div class="grid-3">
+        <div class="anim-item"><div class="kicker">标签</div><p class="body-zh">天生反骨 · 大厂牛马 · 诗和远方 · 创业未半而花光预算。九年义务教育四次被劝退，高考数学5分，从0到1把公司干到300人后又干到负债累累</p></div>
+        <div class="anim-item"><div class="kicker">经历</div><p class="body-zh">百度→腾讯，谈下1500万业绩后拿到5000块提成裸辞。徒步西藏三个月，路上收获人生伴侣，结婚九年没吵过架</p></div>
+        <div class="anim-item"><div class="kicker">角色</div><p class="body-zh">猛犸AI背后的男人，从2023年起带客户和企业做IP。自述有100多页PPT专门讲如何讲故事，可以讲自己的故事三天三夜不重样</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><div>冯骞开场自我介绍</div><div>02 / 30</div></div>
+</section>
+
+<!-- 03 L3-a 社论式观点 -->
+<section class="slide dark bare" data-theme="dark" data-screen-label="Statement" data-source="冯骞 / 00:18:32">
+  <div class="slide-body" style="align-items:flex-start">
+    <div class="w-statement">
+      <div class="kicker anim-item" style="margin-bottom:clamp(1.6rem,4vh,3rem);color:var(--accent);opacity:1">破题</div>
+      <h2 class="display-zh anim-item" style="font-size:clamp(3rem,7.5vw,7rem);max-width:11em;letter-spacing:0">做IP核心不是被多少人看见，而是获得多少人的信任</h2>
+    </div>
+  </div>
+  <div class="foot" style="width:100%"><div>冯骞</div><div>03 / 30</div></div>
+</section>
+
+<!-- 04 对话页：三个误区拆解 - 一 -->
+<section class="slide dark" data-theme="dark" data-screen-label="Dialogue" data-source="冯骞 / 00:21:11">
+  <div class="chrome" style="width:100%"><div>误区一</div><div>04 / 30</div></div>
+  <div class="grid-2-6-6" style="flex:1;min-height:0;align-items:center;grid-template-columns:4fr 8fr">
+    <div class="anim-item" style="opacity:.7">
+      <div class="kicker">常见误区</div>
+      <p class="body-zh" style="max-width:10em;margin-top:clamp(1rem,2vh,2rem)">IP 等于流量，做爆款，搞粉丝</p>
+    </div>
+    <div class="anim-item">
+      <div class="kicker" style="color:var(--accent);opacity:1">冯骞</div>
+      <div class="callout" style="max-width:14em;margin-top:clamp(1rem,2vh,2rem)">百万粉丝搞笑博主月收入不过万。100个粉丝的游乐场供应商，一个项目几百上千万，单月变现几十万。<cite>信任比被看见更重要</cite></div>
+    </div>
+  </div>
+  <div class="foot" style="width:100%"><div>冯骞 · 误区一</div><div>04 / 30</div></div>
+</section>
+
+<!-- 05 对话页：误区二 -->
+<section class="slide dark" data-theme="dark" data-screen-label="Dialogue" data-source="冯骞 / 00:23:21">
+  <div class="chrome" style="width:100%"><div>误区二</div><div>05 / 30</div></div>
+  <div class="grid-2-6-6" style="flex:1;min-height:0;align-items:center;grid-template-columns:4fr 8fr">
+    <div class="anim-item" style="opacity:.7">
+      <div class="kicker">常见误区</div>
+      <p class="body-zh" style="max-width:10em;margin-top:clamp(1rem,2vh,2rem)">IP 等于包装人设，抄对标，打造形象</p>
+    </div>
+    <div class="anim-item">
+      <div class="kicker" style="color:var(--accent);opacity:1">冯骞</div>
+      <div class="callout" style="max-width:14em;margin-top:clamp(1rem,2vh,2rem)">你 copy 得了别人的内容，copy 不了他的思想和经历。AI 都能生成内容之后，唯一的竞争力就是做自己。<cite>冯骞</cite></div>
+    </div>
+  </div>
+  <div class="foot" style="width:100%"><div>冯骞 · 误区二</div><div>05 / 30</div></div>
+</section>
+
+<!-- 06 对话页：误区三 -->
+<section class="slide dark" data-theme="dark" data-screen-label="Dialogue" data-source="冯骞 / 00:30:37">
+  <div class="chrome" style="width:100%"><div>误区三</div><div>06 / 30</div></div>
+  <div class="grid-2-6-6" style="flex:1;min-height:0;align-items:center;grid-template-columns:4fr 8fr">
+    <div class="anim-item" style="opacity:.7">
+      <div class="kicker">常见误区</div>
+      <p class="body-zh" style="max-width:10em;margin-top:clamp(1rem,2vh,2rem)">IP 等于持续日更创作，找编导，做选题</p>
+    </div>
+    <div class="anim-item">
+      <div class="kicker" style="color:var(--accent);opacity:1">冯骞</div>
+      <div class="callout" style="max-width:14em;margin-top:clamp(1rem,2vh,2rem)">不需要刻意创作，只需要记录日常经营。成交就是案例，不成交就是 QA。你本身就在做生意，内容永远不会枯竭。<cite>冯骞</cite></div>
+    </div>
+  </div>
+  <div class="foot" style="width:100%"><div>冯骞 · 误区三</div><div>06 / 30</div></div>
+</section>
+
+<!-- 07 嘉宾观点：核心判断 -->
+<section class="slide dark bare" data-theme="dark" data-screen-label="Guest View" data-source="冯骞 / 00:33:00">
+  <div class="slide-body" style="align-items:center;text-align:center">
+    <div class="w-quote guest-mark">
+      <div class="kicker anim-item" style="margin-bottom:clamp(1rem,2vh,1.6rem)">Core</div>
+      <h2 class="h1-zh anim-item" style="max-width:11em">不要把 IP 当成表演，而要当成经营</h2>
+      <p class="body-zh anim-item" style="max-width:20em;margin:clamp(1.6rem,3.5vh,2.6rem) auto 0;opacity:.62">冯骞 · 用小号月入20万后被封杀的经历得出的教训</p>
+    </div>
+  </div>
+  <div class="foot" style="width:100%"><div>冯骞</div><div>07 / 30</div></div>
+</section>
+
+<!-- 08 L3-c 上下宣告 -->
+<section class="slide dark" data-theme="dark" data-screen-label="Statement" data-source="冯骞 / 00:34:28">
+  <div class="chrome" style="width:100%"><div>判断 · 定位</div><div>08 / 30</div></div>
+  <div class="slide-body" style="align-items:center">
+    <div class="w-note" style="display:flex;flex-direction:column;align-items:center;gap:clamp(1.4rem,3.5vh,2.6rem)">
+      <div class="kicker anim-item">IP 定位</div>
+      <h2 class="h1-zh anim-item" style="max-width:13em">自嗨不是用户思维的反面，是用户思维的起点</h2>
+      <p class="body-zh anim-item" style="max-width:22em;opacity:.62">你自己就是用户。解决自己的问题，就能解决同频用户的问题。胖子变健身教练比天生肌肉教练更让人信服。</p>
+    </div>
+  </div>
+  <div class="foot" style="width:100%"><div>冯骞</div><div>08 / 30</div></div>
+</section>
+
+<!-- 09 表格：定位黄金圈 -->
+<section class="slide light" data-theme="light" data-screen-label="Table" data-source="冯骞 / 00:53:50">
+  <div class="chrome"><div>方法 · 定位</div><div>09 / 30</div></div>
+  <div class="slide-body">
+    <div class="table-wrap">
+      <h2 class="h1-zh anim-item" style="text-align:center;max-width:11em;margin:0 auto">找到你的 IP 定位：三个维度取交集</h2>
+      <table class="data-table keyed anim-item">
+        <thead>
+          <tr><th>维度</th><th>判断问题</th><th>反例</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>热爱</td><td>哪件事你做了时间过得最快？</td><td>打游戏、刷短视频不算</td></tr>
+          <tr><td>被需要</td><td>别人经常找你咨询什么？</td><td>没人问的事情说明不是你的赛道</td></tr>
+          <tr><td>擅长</td><td>哪件事不打草稿就能讲半小时？</td><td>讲两句就卡壳的不算</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="foot"><div>冯骞 · 定位方法</div><div>09 / 30</div></div>
+</section>
+
+<!-- 10 嘉宾观点：定位 -->
+<section class="slide dark bare" data-theme="dark" data-screen-label="Guest View" data-source="冯骞 / 00:55:00">
+  <div class="slide-body" style="align-items:center;text-align:center">
+    <div class="w-quote guest-mark">
+      <div class="kicker anim-item" style="margin-bottom:clamp(1rem,2vh,1.6rem)">Position</div>
+      <h2 class="h1-zh anim-item" style="max-width:12em">热爱 × 被需要 × 擅长 = 你的 IP 定位</h2>
+      <p class="body-zh anim-item" style="max-width:20em;margin:clamp(1.6rem,3.5vh,2.6rem) auto 0;opacity:.62">冯骞 · 巴菲特说如果你在早年找到热爱的事，恭喜你，你是非常幸运的人</p>
+    </div>
+  </div>
+  <div class="foot" style="width:100%"><div>冯骞</div><div>10 / 30</div></div>
+</section>
+
+<!-- 11 段落拆解：核心立场 + 原结局 -->
+<section class="slide light" data-theme="light" data-screen-label="Deconstruct" data-source="冯骞 / 00:56:48">
+  <div class="chrome"><div>原创方法</div><div>11 / 30</div></div>
+  <div class="slide-body">
+    <div class="note-stack">
+      <h2 class="h1-zh anim-item" style="max-width:13em">冯骞自创的两个 IP 思维工具</h2>
+      <div class="grid-3">
+        <div class="anim-item"><div class="meta" style="color:var(--accent);opacity:1">核心立场</div><p class="body-zh" style="margin-top:1vh">所有大 IP 都没有中立的。要么支持，要么反对。有立场才能吸引同频者。巴以冲突、美国梦、宗教，都是立场驱动的叙事。</p></div>
+        <div class="anim-item"><div class="meta" style="color:var(--accent);opacity:1">原结局</div><p class="body-zh" style="margin-top:1vh">站在三年后的结局倒推现在的内容方向，以终为始做内容。让小餐馆老板不被坑的供应链老板，三年后成为最被信任的供应商。</p></div>
+        <div class="anim-item"><div class="meta" style="color:var(--accent);opacity:1">关系</div><p class="body-zh" style="margin-top:1vh">核心立场决定你说什么。原结局决定你怎么说。一切指向生意结果，奔着结局做内容。</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><div>冯骞 · 原创概念</div><div>11 / 30</div></div>
+</section>
+
+<!-- 12 摘录侧注 -->
+<section class="slide dark" data-theme="dark" data-screen-label="Excerpt" data-source="冯骞 / 01:05:00">
+  <div class="chrome" style="width:100%"><div>公式</div><div>12 / 30</div></div>
+  <div class="grid-2-6-6" style="flex:1;min-height:0;align-items:center">
+    <div class="anim-item">
+      <div class="kicker">Formula</div>
+      <div class="callout callout-mark" style="max-width:14em;color:var(--paper);margin-top:clamp(1rem,2vh,1.6rem)">解决方案 + 案例 + 问题 = 无限内容<cite>冯骞</cite></div>
+    </div>
+    <div class="anim-item" style="padding-left:clamp(1rem,3vw,3rem)">
+      <div class="kicker" style="color:var(--accent);opacity:1">为什么有效</div>
+      <p class="lead-zh" style="max-width:18em">你每天见客户、解决问题就是你的解决方案。成交了就是案例。没成交就是 QA 内容。记录日常，内容永不枯竭。</p>
+      <p class="body-zh" style="max-width:18em;margin-top:clamp(1rem,2vh,1.6rem);opacity:.62">花几百块买张录音卡，最低成本的个人数字化</p>
+    </div>
+  </div>
+  <div class="foot" style="width:100%"><div>冯骞 · 无限内容公式</div><div>12 / 30</div></div>
+</section>
+
+<!-- 13 L3-c 信任公式 -->
+<section class="slide dark" data-theme="dark" data-screen-label="Statement" data-source="冯骞 / 01:15:09">
+  <div class="chrome" style="width:100%"><div>判断 · 信任</div><div>13 / 30</div></div>
+  <div class="slide-body" style="align-items:center">
+    <div class="w-note" style="display:flex;flex-direction:column;align-items:center;gap:clamp(1.4rem,3.5vh,2.6rem)">
+      <div class="kicker anim-item">信任资产</div>
+      <h2 class="h1-zh anim-item" style="max-width:14em">真实经历 + 专业能力 + 持续被看见 = 可变现的信任资产</h2>
+      <p class="body-zh anim-item" style="max-width:22em;opacity:.62">如果只是流量，效果会变差。真实经历加专业能力被持续看见，才是你的信任资产。</p>
+    </div>
+  </div>
+  <div class="foot" style="width:100%"><div>冯骞</div><div>13 / 30</div></div>
+</section>
+
+<!-- 14 L3-a AI赋能 -->
+<section class="slide light bare" data-theme="light" data-screen-label="Statement" data-source="冯骞 / 01:15:49">
+  <div class="slide-body" style="align-items:flex-start">
+    <div class="w-statement">
+      <div class="kicker anim-item" style="margin-bottom:clamp(1.6rem,4vh,3rem);color:var(--accent);opacity:1">AI · IP · 时代红利</div>
+      <h2 class="display-zh anim-item" style="font-size:clamp(3rem,7.5vw,6.8rem);max-width:11em;letter-spacing:0">AI 是你个人的超级放大器</h2>
+    </div>
+  </div>
+  <div class="foot" style="width:100%"><div>冯骞</div><div>14 / 30</div></div>
+</section>
+
+<!-- 15 段落拆解：三大红利 -->
+<section class="slide light" data-theme="light" data-screen-label="Deconstruct" data-source="冯骞 / 01:16:34">
+  <div class="chrome"><div>红利</div><div>15 / 30</div></div>
+  <div class="slide-body">
+    <div class="note-stack">
+      <h2 class="h1-zh anim-item" style="max-width:13em">AI 时代做 IP 的三个时代红利</h2>
+      <div class="grid-3">
+        <div class="anim-item"><div class="meta" style="color:var(--accent);opacity:1">门槛降低</div><p class="body-zh" style="margin-top:1vh">以前写内容要几小时，现在描述需求几分钟出内容。以前养内容团队一个月8万，现在一个人用AI搞定全平台。</p></div>
+        <div class="anim-item"><div class="meta" style="color:var(--accent);opacity:1">算法扶持</div><p class="body-zh" style="margin-top:1vh">平台需要优质垂直内容提升用户留存，做垂直IP获得极大流量扶持。微信公众号做垂直内容，现在流量扶持超大。</p></div>
+        <div class="anim-item"><div class="meta" style="color:var(--accent);opacity:1">KOC时代</div><p class="body-zh" style="margin-top:1vh">消费者信任从品牌转向个人，超级KOC时代已来。从超级KOC做起，做好了就能成长为赛道KOL。</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><div>冯骞 · 三大红利</div><div>15 / 30</div></div>
+</section>
+
+<!-- 16 摘录：AI第一步 -->
+<section class="slide dark" data-theme="dark" data-screen-label="Excerpt" data-source="冯骞 / 01:19:12">
+  <div class="chrome" style="width:100%"><div>AI 第一步</div><div>16 / 30</div></div>
+  <div class="grid-2-6-6" style="flex:1;min-height:0;align-items:center">
+    <div class="anim-item">
+      <div class="kicker">Rule</div>
+      <div class="callout callout-mark" style="max-width:14em;color:var(--paper);margin-top:clamp(1rem,2vh,1.6rem)">你骗 AI，AI 骗你会更狠。你越真实，输出越精准。<cite>冯骞 · 信息同步原则</cite></div>
+    </div>
+    <div class="anim-item" style="padding-left:clamp(1rem,3vw,3rem)">
+      <div class="kicker" style="color:var(--accent);opacity:1">怎么做</div>
+      <p class="lead-zh" style="max-width:18em">跟 AI 交流第一步，像相亲一样把自己的真实信息同步给它。你的故事、工作、热爱，越具体越好。</p>
+      <p class="body-zh" style="max-width:18em;margin-top:clamp(1rem,2vh,1.6rem);opacity:.62">AI 最擅长编造和幻觉。你让他编你没有的东西，他编的更离谱</p>
+    </div>
+  </div>
+  <div class="foot" style="width:100%"><div>冯骞 · AI 使用原则</div><div>16 / 30</div></div>
+</section>
+
+<!-- 17 表格：数字人场景 -->
+<section class="slide light" data-theme="light" data-screen-label="Table" data-source="冯骞回答学员提问 / 01:23:48">
+  <div class="chrome"><div>实操 Q&A</div><div>17 / 30</div></div>
+  <div class="slide-body">
+    <div class="table-wrap">
+      <h2 class="h1-zh anim-item" style="text-align:center;max-width:11em;margin:0 auto">做IP要不要用数字人？</h2>
+      <table class="data-table keyed anim-item">
+        <thead>
+          <tr><th>场景</th><th>建议</th><th>原因</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>IP 起步阶段</td><td>千万不要用</td><td>你是 nobody，没人会信任一个数字人</td></tr>
+          <tr><td>及时互动直播</td><td>不要用</td><td>数字人做不到实时情感互动</td></tr>
+          <tr><td>高客单非标</td><td>不要用</td><td>豪宅、保险、金融靠个人信任</td></tr>
+          <tr><td>已有影响力，做知识科普合集</td><td>可以考虑</td><td>放大已有内容，内容本身就偏干</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="foot"><div>冯骞 · 数字人建议</div><div>17 / 30</div></div>
+</section>
+
+<!-- 18 转场：实操环节 -->
+<section class="slide dark" data-theme="dark" data-screen-label="Statement" data-source="冯骞 / 01:38:32">
+  <div class="chrome" style="width:100%"><div>实操</div><div>18 / 30</div></div>
+  <div class="slide-body" style="align-items:center">
+    <div class="w-note" style="display:flex;flex-direction:column;align-items:center;gap:clamp(1.4rem,3.5vh,2.6rem)">
+      <div class="kicker anim-item" style="color:var(--accent);opacity:1">Workshop</div>
+      <h2 class="h1-zh anim-item" style="max-width:13em">用访谈大师，把自己的故事挖出来</h2>
+      <p class="body-zh anim-item" style="max-width:22em;opacity:.62">语音输入效率是打字的3到6倍。表达的过程会激活长期记忆，越说越清晰。</p>
+    </div>
+  </div>
+  <div class="foot" style="width:100%"><div>冯骞 · 实操环节</div><div>18 / 30</div></div>
+</section>
+
+<!-- 19 时间线：朱然案例 -->
+<section class="slide light" data-theme="light" data-screen-label="Timeline" data-source="朱然实操演示 / 01:41:23">
+  <div class="chrome"><div>Demo · 朱然</div><div>19 / 30</div></div>
+  <div class="slide-body">
+    <div class="w-wide">
+      <h2 class="h1-zh anim-item" style="text-align:center;max-width:13em;margin:0 auto clamp(2rem,5vh,4rem)">17年瑜伽疗愈师的故事，AI 五分钟挖出来</h2>
+      <div class="timeline-row" style="display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1rem,2vw,2rem)">
+        <div class="timeline-node anim-item"><div class="meta" style="color:var(--accent);opacity:1">大一</div><p class="body-zh" style="margin-top:1vh">高考失利，进入不喜欢的专业。觉得跟一堆小垃圾在一起，生命没有意义</p></div>
+        <div class="timeline-node anim-item"><div class="meta" style="color:var(--accent);opacity:1">转折</div><p class="body-zh" style="margin-top:1vh">偶然点开一个瑜伽视频，跟练后瘦了十斤，心态发生翻天覆地的变化</p></div>
+        <div class="timeline-node anim-item"><div class="meta" style="color:var(--accent);opacity:1">广告实习</div><p class="body-zh" style="margin-top:1vh">上海地产公司，穿高跟鞋出差，光脚哭着走回家。身体告诉她这不是她的路</p></div>
+        <div class="timeline-node anim-item"><div class="meta" style="color:var(--accent);opacity:1">AI 产出</div><p class="body-zh" style="margin-top:1vh">生成《从灰烬里长出来的凤凰》，可读性远高于原始表达，所有内容都是她自己讲的</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><div>朱然 · 瑜伽疗愈师</div><div>19 / 30</div></div>
+</section>
+
+<!-- 20 嘉宾观点：朱然 -->
+<section class="slide dark bare" data-theme="dark" data-screen-label="Guest View" data-source="朱然 / AI 追问 / 01:49:39">
+  <div class="slide-body" style="align-items:center;text-align:center">
+    <div class="w-quote guest-mark">
+      <div class="kicker anim-item" style="margin-bottom:clamp(1rem,2vh,1.6rem)">朱然 · 对大一自己的话</div>
+      <h2 class="h1-zh anim-item" style="max-width:12em">过去已经过去，此时此刻才是最重要的</h2>
+      <p class="body-zh anim-item" style="max-width:20em;margin:clamp(1.6rem,3.5vh,2.6rem) auto 0;opacity:.62">AI 追问后，朱然说出的感悟。冯骞说：这不像是答案，更像是经历了真实黑暗之后走出来的人才说得出来的话</p>
+    </div>
+  </div>
+  <div class="foot" style="width:100%"><div>朱然 · 访谈挖掘</div><div>20 / 30</div></div>
+</section>
+
+<!-- 21 大数字：技巧 -->
+<section class="slide dark" data-theme="dark" data-screen-label="Data" data-source="冯骞 / 02:33:41" style="text-align:center;align-items:center">
+  <div class="chrome" style="width:100%"><div>技巧</div><div>21 / 30</div></div>
+  <div class="slide-body" style="align-items:center">
+    <div class="stat-num anim-item">3x-6x</div>
+    <h2 class="h2-zh anim-item" style="max-width:14em;margin-top:clamp(1rem,2vh,2rem)">语音输入效率是打字的 3 到 6 倍</h2>
+    <p class="body-zh anim-item" style="max-width:22em;margin-top:clamp(.8rem,1.5vh,1.5rem);opacity:.6">普通人打字 60-80字/分，语音 250-400字/分。加上表达过程激活长期记忆，越说越清晰。</p>
+  </div>
+  <div class="foot" style="width:100%"><div>冯骞 · 实操技巧</div><div>21 / 30</div></div>
+</section>
+
+<!-- 22 嘉宾：廖泽泽 -->
+<section class="slide dark bare" data-theme="dark" data-screen-label="Guest View" data-source="廖泽泽 / 学员分享 / 02:25:56">
+  <div class="slide-body" style="align-items:center;text-align:center">
+    <div class="w-quote guest-mark">
+      <div class="kicker anim-item" style="margin-bottom:clamp(1rem,2vh,1.6rem)">廖泽泽 · 香港保险24年</div>
+      <h2 class="h1-zh anim-item" style="max-width:14em">我给自己买了三十多份保单，从不向客户推销我自己都不认可的东西</h2>
+      <p class="body-zh anim-item" style="max-width:22em;margin:clamp(1.6rem,3.5vh,2.6rem) auto 0;opacity:.62">1997年来到香港，亲眼目睹亲戚意外后家庭陷入困境。主题词：底气</p>
+    </div>
+  </div>
+  <div class="foot" style="width:100%"><div>廖泽泽 · 学员成果</div><div>22 / 30</div></div>
+</section>
+
+<!-- 23 嘉宾：蔡佩珍 -->
+<section class="slide dark bare" data-theme="dark" data-screen-label="Guest View" data-source="蔡佩珍 / 学员分享 / 02:28:47">
+  <div class="slide-body" style="align-items:center;text-align:center">
+    <div class="w-quote guest-mark">
+      <div class="kicker anim-item" style="margin-bottom:clamp(1rem,2vh,1.6rem)">蔡佩珍 · 友邦保险26年</div>
+      <h2 class="h1-zh anim-item" style="max-width:12em">真诚待人，用心做事。26年如一日只做一件事</h2>
+      <p class="body-zh anim-item" style="max-width:22em;margin:clamp(1.6rem,3.5vh,2.6rem) auto 0;opacity:.62">最初只是想兼顾家庭与事业的妈妈，现在带着200人的团队，儿媳妇也入行了。</p>
+    </div>
+  </div>
+  <div class="foot" style="width:100%"><div>蔡佩珍 · 学员成果</div><div>23 / 30</div></div>
+</section>
+
+<!-- 24 摘录侧注：访谈技巧 -->
+<section class="slide light" data-theme="light" data-screen-label="Excerpt" data-source="冯骞 / 02:33:41">
+  <div class="chrome"><div>技巧</div><div>24 / 30</div></div>
+  <div class="grid-2-6-6" style="flex:1;min-height:0;align-items:center">
+    <div class="anim-item">
+      <div class="kicker">Tips</div>
+      <div class="callout callout-mark" style="max-width:14em;color:var(--ink);margin-top:clamp(1rem,2vh,1.6rem)">数字要具体。关键词和核心立场每篇都要放。<cite>冯骞</cite></div>
+    </div>
+    <div class="anim-item" style="padding-left:clamp(1rem,3vw,3rem)">
+      <div class="kicker" style="color:var(--accent);opacity:1">为什么</div>
+      <p class="lead-zh" style="max-width:18em">具体年份、具体数字让 AI 生成精准。行业关键词和核心立场放进每一篇，让用户和 AI 都清楚你是做什么的。</p>
+    </div>
+  </div>
+  <div class="foot"><div>冯骞 · 访谈技巧总结</div><div>24 / 30</div></div>
+</section>
+
+<!-- 25 时间线：用户洞察实操 -->
+<section class="slide light" data-theme="light" data-screen-label="Timeline" data-source="冯骞演示 / 02:36:00">
+  <div class="chrome"><div>Demo · 用户洞察</div><div>25 / 30</div></div>
+  <div class="slide-body">
+    <div class="w-wide">
+      <h2 class="h1-zh anim-item" style="text-align:center;max-width:13em;margin:0 auto clamp(2rem,5vh,4rem)">同一个故事，用用户洞察大师改写后完全不同</h2>
+      <div class="timeline-row" style="display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1rem,2vw,2rem)">
+        <div class="timeline-node anim-item"><div class="meta" style="color:var(--accent);opacity:1">输入</div><p class="body-zh" style="margin-top:1vh">顾欣的个人故事 + 目标用户：30-50岁焦虑妈妈</p></div>
+        <div class="timeline-node anim-item"><div class="meta" style="color:var(--accent);opacity:1">AI 分析</div><p class="body-zh" style="margin-top:1vh">三大痛点：孩子叛逆厌学、夫妻关系窒息、自我迷失</p></div>
+        <div class="timeline-node anim-item"><div class="meta" style="color:var(--accent);opacity:1">改写</div><p class="body-zh" style="margin-top:1vh">开头直接喊话：你是不是深夜里盯着天花板，脑子里全是公司的事？</p></div>
+        <div class="timeline-node anim-item"><div class="meta" style="color:var(--accent);opacity:1">成果</div><p class="body-zh" style="margin-top:1vh">学员反馈：自己没办法用文字精准呈现的经历，AI 做到了。几个指令就完成改写</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><div>冯骞 · 用户洞察实操</div><div>25 / 30</div></div>
+</section>
+
+<!-- 26 嘉宾：顾欣故事原话 -->
+<section class="slide dark bare" data-theme="dark" data-screen-label="Guest View" data-source="AI 生成 · 顾欣改写版 / 02:43:36">
+  <div class="slide-body" style="align-items:center;text-align:center">
+    <div class="w-quote guest-mark">
+      <div class="kicker anim-item" style="margin-bottom:clamp(1rem,2vh,1.6rem)">AI 生成 · 顾欣故事</div>
+      <h2 class="h1-zh anim-item" style="max-width:14em">被需要是世界上顶尖的药</h2>
+      <p class="body-zh anim-item" style="max-width:22em;margin:clamp(1.6rem,3.5vh,2.6rem) auto 0;opacity:.62">冯骞评：迷茫是因为你不被需要。妈妈群体在那个时刻，所有的需要感都来自孩子，你连名字都没有了，叫某某妈妈。</p>
+    </div>
+  </div>
+  <div class="foot" style="width:100%"><div>顾欣 · 用户洞察改写</div><div>26 / 30</div></div>
+</section>
+
+<!-- 27 核心总结 1/3 -->
+<section class="slide dark" data-theme="dark" data-screen-label="Summary" data-source="上午全场核心观点">
+  <div class="chrome" style="width:100%"><div>核心总结</div><div>27 / 30</div></div>
+  <div class="slide-body">
+    <div class="w-default" style="display:flex;flex-direction:column;gap:clamp(2rem,5vh,3.5rem)">
+      <div class="anim-item" style="display:grid;grid-template-columns:auto 1fr;gap:clamp(1.5rem,3vw,3rem);align-items:start">
+        <div class="summary-num">01</div>
+        <p class="body-zh">IP 的核心不是多少人看见你，而是多少人信任你。百万粉丝博主月入不过万，100粉供应商单月变现几十万。信任比流量更值钱。</p>
+      </div>
+      <div class="anim-item" style="display:grid;grid-template-columns:auto 1fr;gap:clamp(1.5rem,3vw,3rem);align-items:start">
+        <div class="summary-num">02</div>
+        <p class="body-zh">我们无法给别人自己没有的东西。包装人设容易塌房，AI 能生成内容之后，唯一竞争力是做自己，输出真实踩过坑的经验。</p>
+      </div>
+      <div class="anim-item" style="display:grid;grid-template-columns:auto 1fr;gap:clamp(1.5rem,3vw,3rem);align-items:start">
+        <div class="summary-num">03</div>
+        <p class="body-zh">不需要刻意创作，只需要记录。成交就是案例，不成交就是 QA。解决方案加案例加问题，等于无限内容。</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot" style="width:100%"><div>冯骞 · 上午核心</div><div>27 / 30</div></div>
+</section>
+
+<!-- 28 核心总结 2/3 -->
+<section class="slide dark" data-theme="dark" data-screen-label="Summary" data-source="上午全场核心观点">
+  <div class="chrome" style="width:100%"><div>核心总结</div><div>28 / 30</div></div>
+  <div class="slide-body">
+    <div class="w-default" style="display:flex;flex-direction:column;gap:clamp(2rem,5vh,3.5rem)">
+      <div class="anim-item" style="display:grid;grid-template-columns:auto 1fr;gap:clamp(1.5rem,3vw,3rem);align-items:start">
+        <div class="summary-num">04</div>
+        <p class="body-zh">自嗨不是用户思维的反面，是用户思维的起点。你自己就是用户，解决自己的问题就能解决同频用户的问题。</p>
+      </div>
+      <div class="anim-item" style="display:grid;grid-template-columns:auto 1fr;gap:clamp(1.5rem,3vw,3rem);align-items:start">
+        <div class="summary-num">05</div>
+        <p class="body-zh">核心立场加原结局等于内容方向。大 IP 没有中立的，必须有立场才能吸引同频者。站在三年后的结局倒推现在的内容。</p>
+      </div>
+      <div class="anim-item" style="display:grid;grid-template-columns:auto 1fr;gap:clamp(1.5rem,3vw,3rem);align-items:start">
+        <div class="summary-num">06</div>
+        <p class="body-zh">AI 使用第一步是真实同步自己的信息。你骗 AI，AI 骗你会更狠。语音输入效率是打字 3 到 6 倍，还能激活长期记忆。</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot" style="width:100%"><div>冯骞 · 上午核心</div><div>28 / 30</div></div>
+</section>
+
+<!-- 29 核心总结 3/3 -->
+<section class="slide dark" data-theme="dark" data-screen-label="Summary" data-source="上午全场核心观点">
+  <div class="chrome" style="width:100%"><div>核心总结</div><div>29 / 30</div></div>
+  <div class="slide-body">
+    <div class="w-default" style="display:flex;flex-direction:column;gap:clamp(2rem,5vh,3.5rem)">
+      <div class="anim-item" style="display:grid;grid-template-columns:auto 1fr;gap:clamp(1.5rem,3vw,3rem);align-items:start">
+        <div class="summary-num">07</div>
+        <p class="body-zh">IP 起步阶段、高客单非标、情感类内容不要用数字人。只有已有影响力的大V做知识科普合集才考虑用数字人放大。</p>
+      </div>
+      <div class="anim-item" style="display:grid;grid-template-columns:auto 1fr;gap:clamp(1.5rem,3vw,3rem);align-items:start">
+        <div class="summary-num">08</div>
+        <p class="body-zh">热爱乘以被需要乘以擅长等于你的 IP 定位。从你做了时间过得最快的事、别人经常找你问的事、不打草稿就能讲很久的事里找交集。</p>
+      </div>
+      <div class="anim-item" style="display:grid;grid-template-columns:auto 1fr;gap:clamp(1.5rem,3vw,3rem);align-items:start">
+        <div class="summary-num">09</div>
+        <p class="body-zh">AI 无所不能之后，人们只剩下一个问题：你自己是谁。做你自己就是 AI 时代最好的生态位。</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot" style="width:100%"><div>冯骞 · 上午核心</div><div>29 / 30</div></div>
+</section>
+
+<!-- 30 结尾回扣 -->
+<section class="slide dark bare" data-theme="dark" data-screen-label="Closing" data-source="冯骞 / 01:28:26" style="text-align:center;align-items:center">
+  <div class="slide-body" style="align-items:center">
+    <div class="w-quote" style="display:flex;flex-direction:column;align-items:center;gap:clamp(1.4rem,3vh,2.4rem)">
+      <div class="kicker anim-item" style="color:var(--accent);opacity:1">收束</div>
+      <h2 class="display-zh anim-item" style="max-width:12em;font-size:clamp(2.8rem,6.5vw,6rem)">一个人最终的功课，不是复制别人，而是成为自己</h2>
+      <p class="lead-zh anim-item" style="max-width:24em;opacity:.62">冯骞 · 2026年4月9日 · 深圳</p>
+    </div>
+  </div>
+  <div class="foot" style="width:100%">
+    <div>猛犸AI · 创始人IP培训</div>
+    <div>30 / 30</div>
+  </div>
+</section>
+
+</div>
+
+<div id="nav"></div>
+
+<script>
+(function(){
+  const deck = document.getElementById('deck');
+  const slides = Array.from(deck.querySelectorAll('.slide'));
+  const total = slides.length;
+  let current = 0;
+  let isTransitioning = false;
+
+  const nav = document.getElementById('nav');
+  function renderNav() {
+    nav.innerHTML = '';
+    slides.forEach((s, i) => {
+      const dot = document.createElement('button');
+      dot.className = 'dot' + (i === current ? ' active' : '');
+      dot.setAttribute('aria-label', 'Go to slide ' + (i+1));
+      dot.onclick = () => goTo(i);
+      nav.appendChild(dot);
+    });
+    const theme = slides[current].dataset.theme;
+    nav.style.setProperty('background', theme === 'light'
+      ? 'rgba(0,0,0,.12)' : 'rgba(255,255,255,.15)');
+    Array.from(nav.querySelectorAll('.dot')).forEach((d,i) => {
+      d.style.background = i === current
+        ? (theme==='light' ? 'rgba(0,0,0,.7)' : 'rgba(255,255,255,.95)')
+        : (theme==='light' ? 'rgba(0,0,0,.18)' : 'rgba(255,255,255,.3)');
+    });
+  }
+
+  function goTo(idx) {
+    if (idx < 0 || idx >= total || idx === current) return;
+    isTransitioning = true;
+    current = idx;
+    deck.style.transform = 'translateX(-' + (current * 100) + 'vw)';
+    slides.forEach(s => s.classList.remove('active'));
+    setTimeout(() => {
+      slides[current].classList.add('active');
+      isTransitioning = false;
+      renderNav();
+      saveProgress();
+    }, 900);
+  }
+
+  document.addEventListener('keydown', e => {
+    if (isTransitioning) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); goTo(current + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); goTo(current - 1); }
+    if (e.key === 'Escape') { toggleIndex(); }
+  });
+
+  let wheelTimeout = null;
+  document.addEventListener('wheel', e => {
+    if (isTransitioning || wheelTimeout) return;
+    wheelTimeout = setTimeout(() => wheelTimeout = null, 800);
+    if (e.deltaY > 30) goTo(current + 1);
+    if (e.deltaY < -30) goTo(current - 1);
+  }, { passive: true });
+
+  let touchStartX = 0;
+  document.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', e => {
+    if (isTransitioning) return;
+    const diff = touchStartX - e.changedTouches[0].clientX;
+    if (diff > 50) goTo(current + 1);
+    if (diff < -50) goTo(current - 1);
+  }, { passive: true });
+
+  let indexOpen = false;
+  function toggleIndex() {
+    if (indexOpen) {
+      deck.style.transform = 'translateX(-' + (current * 100) + 'vw)';
+      indexOpen = false;
+    } else {
+      deck.style.transform = 'translateX(0)';
+      indexOpen = true;
+      setTimeout(() => { current = 0; deck.style.transform = 'translateX(0)'; }, 100);
+    }
+  }
+
+  const STORAGE_KEY = 'slides-progress-fengxun-ip';
+  function saveProgress() { try { localStorage.setItem(STORAGE_KEY, current); } catch(e){} }
+  function loadProgress() {
+    try {
+      const p = parseInt(localStorage.getItem(STORAGE_KEY), 10);
+      if (!isNaN(p) && p >= 0 && p < total) { current = p; deck.style.transform = 'translateX(-' + (current*100) + 'vw)'; }
+    } catch(e){}
+  }
+
+  loadProgress();
+  slides.forEach(s => s.classList.remove('active'));
+  slides[current].classList.add('active');
+  renderNav();
+})();
+</script>
+</body>
+</html>
